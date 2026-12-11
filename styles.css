@@ -544,7 +544,7 @@ button:focus-visible,
   position: relative;
   min-height: calc(100svh - 64px);
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   color: #FAF9F7;
   background: var(--dark);
   overflow: hidden;
@@ -589,7 +589,7 @@ html.m-enter:not(.m-enter-done) .m-rise {
 
 .hero .wrap {
   width: 100%;
-  padding-block: 96px 56px;
+  padding-block: 56px 72px;
 }
 
 .hero-inner {
