@@ -1,15 +1,25 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="uk" data-type="service" data-motion>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TopDent — стоматологічний центр у Вінниці</title>
+  <title>TopDent: стоматологічний центр у Вінниці</title>
+  <meta name="description" content="Стоматологія TopDent у Вінниці на вул. С. Бандери, 9. Імплантація MIS і Straumann, мікроскопічна ендодонтія, ортодонтія, дитяча стоматологія та лікування уві сні.">
+  <meta name="page-type" content="service">
+  <meta name="site-kind" content="other">
+  <meta name="theme-color" content="#FAF9F7">
+  <meta property="og:title" content="TopDent: стоматологічний центр у Вінниці">
+  <meta property="og:description" content="9 профільних лікарів, стерилізація MELAG і SIRONA, імплантація MIS та Straumann, прозорий прайс і запис онлайн.">
+  <meta property="og:image" content="https://topdent.ua/wp-content/uploads/sites/69/home2.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://topdent.ua" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('m-enter');setTimeout(function(){document.documentElement.classList.add('m-enter-done')},900);</script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Перейти до основного змісту</a>
 
   <!-- STICKY HEADER -->
   <header class="header">
@@ -63,23 +73,24 @@
   </header>
 
   <!-- HERO -->
-  <section class="hero" id="top">
+  <main id="main">
+  <section class="hero" id="top" data-enter>
     <img class="hero-bg" src="https://topdent.ua/wp-content/uploads/sites/69/home2.webp" alt="Інтерʼєр стоматологічного центру TopDent у Вінниці">
     <div class="wrap">
       <div class="hero-inner">
-        <h1 data-t="hero_h1">Стоматологія TopDent у Вінниці</h1>
-        <p class="sub" data-t="hero_sub">Імплантація MIS і Straumann, лікування під мікроскопом, ортодонтія, дитяча стоматологія та лікування уві сні на вул. С. Бандери, 9</p>
+        <h1 class="m-rise" data-t="hero_h1">Стоматологія TopDent у Вінниці</h1>
+        <p class="sub m-rise m-d1" data-t="hero_sub">Імплантація MIS і Straumann, лікування під мікроскопом, ортодонтія, дитяча стоматологія та лікування уві сні на вул. С. Бандери, 9</p>
 
-        <div class="hero-btns">
+        <div class="hero-btns m-rise m-d2">
           <button type="button" class="btn btn-red" data-book>
             <span data-t="hero_book">Записатися на прийом</span>
-            <span data-i="arrow"></span>
+            <span class="m-arrow" data-i="arrow"></span>
           </button>
           <a class="btn btn-ghost-dark" href="#about" data-t="hero_explore">Про клініку</a>
         </div>
       </div>
 
-      <div class="hero-strip">
+      <div class="hero-strip m-rise m-d3">
         <div class="hero-stat"><b>9</b><span data-t="st_1">профільних лікарів</span></div>
         <div class="hero-stat"><b>MELAG · SIRONA</b><span data-t="st_2">стерилізація та обладнання</span></div>
         <div class="hero-stat"><b>MIS · Straumann</b><span data-t="st_3">імплант-системи</span></div>
@@ -97,16 +108,12 @@
         <p data-t="about_p1">«TopDent» створений для пацієнтів, які цінують точну клінічну роботу, повагу до часу та прозорі рішення на кожному етапі лікування.</p>
         <p data-t="about_p2">Ми ведемо пацієнта комплексно: від діагностики та гігієни GBT до імплантації, мікроскопічної ендодонтії, ортодонтії та лікування уві сні. План лікування і вартість узгоджуються до початку процедур.</p>
         <p data-t="about_p3">Для дітей облаштована окрема ігрова кімната з іграшками та мультфільмами, щоб перший візит проходив спокійно і без страху.</p>
-        <div class="about-quote" data-t="about_quote">«TopDent» — для людей та про людей. Клініка, куди без вагань приводять власні родини.</div>
+        <div class="about-quote" id="word-moment" data-t="about_quote">«TopDent» для людей та про людей. Клініка, куди без вагань приводять власні родини.</div>
       </div>
 
-      <div class="about-frame">
+      <div class="about-frame" data-develop>
         <img src="https://topdent.ua/wp-content/uploads/sites/69/about2.jpg" alt="Рецепція стоматології TopDent">
         <button type="button" class="video-play" id="open-video" aria-label="Дивитися відео про клініку" data-i="play" data-ic="fill"></button>
-        <div class="about-caption">
-          <strong data-t="vid_title">Огляд клініки TopDent</strong>
-          <span data-t="vid_sub">Дивитися відео</span>
-        </div>
       </div>
     </div>
   </section>
@@ -116,7 +123,6 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <div class="kicker" data-t="adv_eyebrow">Стандарти роботи</div>
           <h2 class="h2" data-t="adv_h2">Чому пацієнти обирають TopDent</h2>
           <p class="lead" data-t="adv_lead">Вузька спеціалізація лікарів, контроль стерильності та заздалегідь узгоджений план лікування</p>
         </div>
@@ -130,7 +136,6 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <div class="kicker" data-t="team_eyebrow">Команда</div>
           <h2 class="h2" data-t="team_h2">Лікарі «TopDent»</h2>
           <p class="lead" data-t="team_lead">9 спеціалістів: імплантолог, ортодонт, ендодонтист, терапевти, дитячий стоматолог, гігієніст і анестезіолог</p>
         </div>
@@ -144,7 +149,6 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <div class="kicker" data-t="gal_eyebrow">Простір клініки</div>
           <h2 class="h2" data-t="gal_h2">Атмосфера та кабінети</h2>
           <p class="lead" data-t="gal_lead">Світлі кабінети, тиха зона очікування, окрема дитяча кімната та обладнання європейського стандарту</p>
         </div>
@@ -158,11 +162,10 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <div class="kicker" data-t="svc_eyebrow">Напрями лікування</div>
           <h2 class="h2" data-t="svc_h2">Повний спектр стоматології</h2>
           <p class="lead" data-t="svc_lead">Від профілактичної гігієни до складної імплантації та естетичної реабілітації</p>
         </div>
-        <a class="link" href="#prices"><span data-t="svc_to_prices">Перейти до прайсу</span><span data-i="arrow"></span></a>
+        <a class="link" href="#prices"><span data-t="svc_to_prices">Перейти до прайсу</span><span class="m-arrow" data-i="arrow"></span></a>
       </div>
       <div class="svc-grid" id="svc-grid"></div>
     </div>
@@ -173,7 +176,6 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <div class="kicker" data-t="pr_eyebrow">Прайс-лист</div>
           <h2 class="h2" data-t="pr_h2">Вартість основних послуг</h2>
           <p class="lead" data-t="pr_lead">Базові ціни клініки; остаточний кошторис лікар фіксує після огляду</p>
         </div>
@@ -201,7 +203,7 @@
   <section class="cta-band">
     <div class="wrap cta-box">
       <div>
-        <h2 data-t="cta_h2">Первинна консультація — 700 грн</h2>
+        <h2 data-t="cta_h2">Первинна консультація: 700 грн</h2>
         <p data-t="cta_p">Огляд, діагностика та зрозумілий план лікування у зручний для вас час</p>
       </div>
       <div style="display:flex;gap:12px;flex-wrap:wrap">
@@ -218,7 +220,6 @@
     <div class="wrap contacts">
       <div class="c-card">
         <div>
-          <div class="kicker" data-t="c_eyebrow">Локація та графік</div>
           <h2 class="h2" data-t="c_h2">Контакти</h2>
         </div>
 
@@ -229,7 +230,7 @@
           </div>
           <div class="c-row">
             <span data-i="clock"></span>
-            <div><b data-t="c_hours_l">Графік роботи</b><span data-t="c_hours_v">Пн–Пт 09:00–20:30 · Сб 09:00–18:00 · Нд — вихідний</span></div>
+            <div><b data-t="c_hours_l">Графік роботи</b><span data-t="c_hours_v">Пн–Пт 09:00–20:30, Сб 09:00–18:00, Нд вихідний</span></div>
           </div>
           <div class="c-row">
             <span data-i="phone"></span>
@@ -262,6 +263,7 @@
       </div>
     </div>
   </section>
+  </main>
 
   <!-- FOOTER -->
   <footer class="footer">

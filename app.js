@@ -57,7 +57,7 @@
 
   const UI = {
     uk: {
-      page_title: 'TopDent — стоматологічний центр у Вінниці',
+      page_title: 'TopDent: стоматологічний центр у Вінниці',
       logo_sub: 'стоматологічний центр',
       addr_short: 'м. Вінниця, вул. С. Бандери, 9',
       hours_short: 'Пн–Пт 9:00–20:30 · Сб 9:00–18:00',
@@ -82,7 +82,7 @@
       about_p1: '«TopDent» створений для пацієнтів, які цінують точну клінічну роботу, повагу до часу та прозорі рішення на кожному етапі лікування.',
       about_p2: 'Ми ведемо пацієнта комплексно: від діагностики та гігієни GBT до імплантації, мікроскопічної ендодонтії, ортодонтії та лікування уві сні. План лікування і вартість узгоджуються до початку процедур.',
       about_p3: 'Для дітей облаштована окрема ігрова кімната з іграшками та мультфільмами, щоб перший візит проходив спокійно і без страху.',
-      about_quote: '«TopDent» — для людей та про людей. Клініка, куди без вагань приводять власні родини.',
+      about_quote: '«TopDent» для людей та про людей. Клініка, куди без вагань приводять власні родини.',
       vid_title: 'Огляд клініки TopDent',
       vid_sub: 'Дивитися відео',
       adv_eyebrow: 'Стандарти роботи',
@@ -104,13 +104,13 @@
       pr_hint: 'Потрібна підказка щодо лікаря чи орієнтовної вартості',
       pr_ask_ai: 'Запитати помічника',
       pr_book: 'Записатися на консультацію',
-      cta_h2: 'Первинна консультація — 700 грн',
+      cta_h2: 'Первинна консультація: 700 грн',
       cta_p: 'Огляд, діагностика та зрозумілий план лікування у зручний для вас час',
       c_eyebrow: 'Локація та графік',
       c_h2: 'Контакти',
       c_addr_l: 'Адреса',
       c_hours_l: 'Графік роботи',
-      c_hours_v: 'Пн–Пт 09:00–20:30 · Сб 09:00–18:00 · Нд — вихідний',
+      c_hours_v: 'Пн–Пт 09:00–20:30, Сб 09:00–18:00, Нд вихідний',
       c_phone_l: 'Телефони',
       c_mail_l: 'Пошта',
       book_online: 'Записатися онлайн',
@@ -726,7 +726,7 @@
           <h3>${esc(d.n[LANG])}</h3>
           <div class="role">${esc(d.role[LANG])}</div>
           <div class="doc-foot">
-            <span class="doc-more"><span>${T('more_btn')}</span>${I('arrow')}</span>
+            <span class="doc-more"><span>${T('more_btn')}</span><span class="m-arrow">${I('arrow')}</span></span>
             <button type="button" class="doc-book-mini" data-book data-doc="${d.id}" data-svc="${d.sv[0]}">${T('book_short')}</button>
           </div>
         </div>
@@ -735,9 +735,8 @@
 
   function renderGallery() {
     document.getElementById('gal-grid').innerHTML = GALLERY.map((g, idx) => `
-      <button type="button" class="gal-item ${g.wide ? 'wide' : ''}" data-lb="${idx}">
+      <button type="button" class="gal-item ${g.wide ? 'wide' : ''}" data-lb="${idx}" aria-label="${esc(g.cap[LANG])}">
         <img src="${IMG_BASE}${g.img}" alt="${esc(g.cap[LANG])}" loading="lazy">
-        <span class="gal-cap"><span>${esc(g.cap[LANG])}</span>${I('zoom')}</span>
       </button>`).join('');
   }
 
@@ -748,6 +747,7 @@
         <span class="svc-pr">${T('from')} ${money(s.from)}</span>
         <h3>${esc(s.t[LANG])}</h3>
         <p>${esc(s.d[LANG])}</p>
+        <span class="svc-cue"><span>${T('book_short')}</span><span class="m-arrow">${I('arrow')}</span></span>
       </button>`).join('');
   }
 
@@ -781,6 +781,7 @@
       const val = UI[lang][el.dataset.tPh];
       if (val != null) el.placeholder = val;
     });
+    setupWordMoment();
     renderAdvantages();
     renderTeam();
     renderGallery();
@@ -1150,11 +1151,49 @@
     }
   }
 
+  /* ---------- TASTESKILL MOMENTS (Hero Entrance + Picture Develops + Word Highlight) ---------- */
+  function setupWordMoment() {
+    const el = document.getElementById('word-moment');
+    if (!el) return;
+    const words = el.textContent.trim().split(/\s+/);
+    el.innerHTML = words.map((w, i) => `<span class="wh-w" style="transition-delay:${Math.min(i * 40, 560)}ms">${esc(w)}</span>`).join(' ');
+  }
+
+  function initMoments() {
+    // 1. Hero entrance once on load
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => document.documentElement.classList.add('m-enter-done'));
+    });
+
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const dev = document.querySelector('[data-develop]');
+    const wm = document.getElementById('word-moment');
+    if (reduce || !('IntersectionObserver' in window)) {
+      if (dev) dev.classList.add('is-developed');
+      if (wm) wm.classList.add('wh-on');
+      return;
+    }
+
+    // 2. Picture-develops (film) + Word-highlight once on scroll into view
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        if (en.target.hasAttribute('data-develop')) en.target.classList.add('is-developed');
+        if (en.target.id === 'word-moment') en.target.classList.add('wh-on');
+        obs.unobserve(en.target);
+      });
+    }, { threshold: 0.25 });
+
+    if (dev) obs.observe(dev);
+    if (wm) obs.observe(wm);
+  }
+
   /* ---------- INIT & EVENTS ---------- */
   document.addEventListener('DOMContentLoaded', () => {
     hydrateIcons();
     chatHistory[0].html = esc(T('welcome_bot'));
     applyLang('uk');
+    initMoments();
     renderChat();
 
     // Language switch
@@ -1268,6 +1307,24 @@
         if (e.key === 'ArrowRight') openLightbox(lbIndex + 1);
       }
     });
+
+    // Active section highlight in sticky navigation (scroll-spy)
+    const navLinks = Array.from(document.querySelectorAll('.nav a[href^="#"]'));
+    const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    if ('IntersectionObserver' in window && sections.length) {
+      const io = new IntersectionObserver(entries => {
+        const hit = entries.find(en => en.isIntersecting);
+        if (!hit) return;
+        const id = '#' + hit.target.id;
+        navLinks.forEach(a => {
+          const on = a.getAttribute('href') === id;
+          a.classList.toggle('active', on);
+          if (on) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        });
+      }, { rootMargin: '-30% 0px -55% 0px', threshold: 0 });
+      sections.forEach(sec => io.observe(sec));
+    }
 
     // Booking modal clicks
     bkModal.addEventListener('click', e => {
