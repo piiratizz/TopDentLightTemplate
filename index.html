@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TopDent — стоматологічний центр у Вінниці</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- STICKY HEADER -->
+  <header class="header">
+    <div class="wrap">
+      <a class="logo" href="#top" aria-label="TopDent">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#C81602"/>
+          <path d="M14 9.5c-3.4 0-5.5 2.6-5.5 6 0 4 2 6 2.7 9.4.7 4 1.3 6.6 3.4 6.6 2.1 0 2.2-5.3 5.4-5.3s3.3 5.3 5.4 5.3c2.1 0 2.7-2.6 3.4-6.6.7-3.4 2.7-5.4 2.7-9.4 0-3.4-2.1-6-5.5-6-2.2 0-3.6 1.2-6 1.2s-3.8-1.2-6-1.2z" fill="#fff"/>
+        </svg>
+        <div>
+          <div class="w"><span>Top</span>Dent</div>
+          <small data-t="logo_sub">стоматологічний центр</small>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Навігація">
+        <a href="#about" data-t="nav_about">Про клініку</a>
+        <a href="#team" data-t="nav_team">Команда</a>
+        <a href="#gallery" data-t="nav_gallery">Атмосфера</a>
+        <a href="#services" data-t="nav_services">Послуги</a>
+        <a href="#prices" data-t="nav_prices">Ціни</a>
+        <a href="#contacts" data-t="nav_contacts">Контакти</a>
+      </nav>
+
+      <div class="h-actions">
+        <div class="langs" role="group" aria-label="Мова">
+          <button type="button" data-l="uk" class="on">UA</button>
+          <button type="button" data-l="ru">RU</button>
+          <button type="button" data-l="en">EN</button>
+        </div>
+        <a class="btn btn-line btn-sm" href="admin.html" data-i="sliders">
+          <span data-t="admin_btn">Адмін</span>
+        </a>
+        <button type="button" class="btn btn-red btn-sm" data-book>
+          <span data-t="book_short">Записатися</span>
+        </button>
+        <button type="button" class="burger" id="burger" aria-label="Меню" aria-expanded="false" data-i="menu"></button>
+      </div>
+    </div>
+
+    <div class="mob-drawer" id="mob-drawer">
+      <a href="#about" data-t="nav_about">Про клініку</a>
+      <a href="#team" data-t="nav_team">Команда</a>
+      <a href="#gallery" data-t="nav_gallery">Атмосфера</a>
+      <a href="#services" data-t="nav_services">Послуги</a>
+      <a href="#prices" data-t="nav_prices">Ціни</a>
+      <a href="#contacts" data-t="nav_contacts">Контакти</a>
+      <a href="admin.html" data-t="admin_btn">Адмін</a>
+      <a href="tel:0675670622" style="color:var(--accent)">(067) 567-06-22</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <img class="hero-bg" src="https://topdent.ua/wp-content/uploads/sites/69/home2.webp" alt="Інтерʼєр стоматологічного центру TopDent у Вінниці">
+    <div class="wrap">
+      <div class="hero-inner">
+        <h1 data-t="hero_h1">Стоматологія TopDent у Вінниці</h1>
+        <p class="sub" data-t="hero_sub">Імплантація MIS і Straumann, лікування під мікроскопом, ортодонтія, дитяча стоматологія та лікування уві сні на вул. С. Бандери, 9</p>
+
+        <div class="hero-btns">
+          <button type="button" class="btn btn-red" data-book>
+            <span data-t="hero_book">Записатися на прийом</span>
+            <span data-i="arrow"></span>
+          </button>
+          <a class="btn btn-ghost-dark" href="#about" data-t="hero_explore">Про клініку</a>
+        </div>
+      </div>
+
+      <div class="hero-strip">
+        <div class="hero-stat"><b>9</b><span data-t="st_1">профільних лікарів</span></div>
+        <div class="hero-stat"><b>MELAG · SIRONA</b><span data-t="st_2">стерилізація та обладнання</span></div>
+        <div class="hero-stat"><b>MIS · Straumann</b><span data-t="st_3">імплант-системи</span></div>
+        <div class="hero-stat"><b>4,9 / 5</b><span data-t="st_4">оцінка пацієнтів у Google</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT CLINIC -->
+  <section class="band" id="about">
+    <div class="wrap about-grid">
+      <div class="about-copy">
+        <div class="kicker" data-t="about_eyebrow">Про клініку</div>
+        <h2 class="h2" data-t="about_h2">Стоматологічний центр, у якому спокійно</h2>
+        <p data-t="about_p1">«TopDent» створений для пацієнтів, які цінують точну клінічну роботу, повагу до часу та прозорі рішення на кожному етапі лікування.</p>
+        <p data-t="about_p2">Ми ведемо пацієнта комплексно: від діагностики та гігієни GBT до імплантації, мікроскопічної ендодонтії, ортодонтії та лікування уві сні. План лікування і вартість узгоджуються до початку процедур.</p>
+        <p data-t="about_p3">Для дітей облаштована окрема ігрова кімната з іграшками та мультфільмами, щоб перший візит проходив спокійно і без страху.</p>
+        <div class="about-quote" data-t="about_quote">«TopDent» — для людей та про людей. Клініка, куди без вагань приводять власні родини.</div>
+      </div>
+
+      <div class="about-frame">
+        <img src="https://topdent.ua/wp-content/uploads/sites/69/about2.jpg" alt="Рецепція стоматології TopDent">
+        <button type="button" class="video-play" id="open-video" aria-label="Дивитися відео про клініку" data-i="play" data-ic="fill"></button>
+        <div class="about-caption">
+          <strong data-t="vid_title">Огляд клініки TopDent</strong>
+          <span data-t="vid_sub">Дивитися відео</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STANDARDS / WHY CHOOSE US -->
+  <section class="band band-alt" id="advantages">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker" data-t="adv_eyebrow">Стандарти роботи</div>
+          <h2 class="h2" data-t="adv_h2">Чому пацієнти обирають TopDent</h2>
+          <p class="lead" data-t="adv_lead">Вузька спеціалізація лікарів, контроль стерильності та заздалегідь узгоджений план лікування</p>
+        </div>
+      </div>
+      <div class="adv-grid" id="adv-grid"></div>
+    </div>
+  </section>
+
+  <!-- TEAM / DOCTORS -->
+  <section class="band" id="team">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker" data-t="team_eyebrow">Команда</div>
+          <h2 class="h2" data-t="team_h2">Лікарі «TopDent»</h2>
+          <p class="lead" data-t="team_lead">9 спеціалістів: імплантолог, ортодонт, ендодонтист, терапевти, дитячий стоматолог, гігієніст і анестезіолог</p>
+        </div>
+      </div>
+      <div class="team-grid" id="team-grid"></div>
+    </div>
+  </section>
+
+  <!-- CLINIC INTERIOR GALLERY -->
+  <section class="band band-alt" id="gallery">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker" data-t="gal_eyebrow">Простір клініки</div>
+          <h2 class="h2" data-t="gal_h2">Атмосфера та кабінети</h2>
+          <p class="lead" data-t="gal_lead">Світлі кабінети, тиха зона очікування, окрема дитяча кімната та обладнання європейського стандарту</p>
+        </div>
+      </div>
+      <div class="gal-grid" id="gal-grid"></div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="band" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker" data-t="svc_eyebrow">Напрями лікування</div>
+          <h2 class="h2" data-t="svc_h2">Повний спектр стоматології</h2>
+          <p class="lead" data-t="svc_lead">Від профілактичної гігієни до складної імплантації та естетичної реабілітації</p>
+        </div>
+        <a class="link" href="#prices"><span data-t="svc_to_prices">Перейти до прайсу</span><span data-i="arrow"></span></a>
+      </div>
+      <div class="svc-grid" id="svc-grid"></div>
+    </div>
+  </section>
+
+  <!-- PRICES -->
+  <section class="band band-alt" id="prices">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker" data-t="pr_eyebrow">Прайс-лист</div>
+          <h2 class="h2" data-t="pr_h2">Вартість основних послуг</h2>
+          <p class="lead" data-t="pr_lead">Базові ціни клініки; остаточний кошторис лікар фіксує після огляду</p>
+        </div>
+      </div>
+
+      <div class="price-shell">
+        <div class="price-tabs" id="price-tabs"></div>
+        <table class="ptable" id="price-table"></table>
+        <div class="price-foot">
+          <span data-t="pr_hint">Потрібна підказка щодо лікаря чи орієнтовної вартості</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-line btn-sm" id="open-ai-from-prices" data-i="chat">
+              <span data-t="pr_ask_ai">Запитати помічника</span>
+            </button>
+            <button type="button" class="btn btn-red btn-sm" data-book data-svc="consult">
+              <span data-t="pr_book">Записатися на консультацію</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING STATEMENT -->
+  <section class="cta-band">
+    <div class="wrap cta-box">
+      <div>
+        <h2 data-t="cta_h2">Первинна консультація — 700 грн</h2>
+        <p data-t="cta_p">Огляд, діагностика та зрозумілий план лікування у зручний для вас час</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <button type="button" class="btn btn-red" data-book>
+          <span data-t="hero_book">Записатися на прийом</span>
+        </button>
+        <a class="btn btn-ghost-dark" href="tel:0675670622">(067) 567-06-22</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTS -->
+  <section class="band" id="contacts">
+    <div class="wrap contacts">
+      <div class="c-card">
+        <div>
+          <div class="kicker" data-t="c_eyebrow">Локація та графік</div>
+          <h2 class="h2" data-t="c_h2">Контакти</h2>
+        </div>
+
+        <div class="c-list">
+          <div class="c-row">
+            <span data-i="pin"></span>
+            <div><b data-t="c_addr_l">Адреса</b><span data-t="addr_short">м. Вінниця, вул. С. Бандери, 9</span></div>
+          </div>
+          <div class="c-row">
+            <span data-i="clock"></span>
+            <div><b data-t="c_hours_l">Графік роботи</b><span data-t="c_hours_v">Пн–Пт 09:00–20:30 · Сб 09:00–18:00 · Нд — вихідний</span></div>
+          </div>
+          <div class="c-row">
+            <span data-i="phone"></span>
+            <div>
+              <b data-t="c_phone_l">Телефони</b>
+              <a href="tel:0675670622">(067) 567-06-22</a> · <a href="tel:0633016926">(063) 301-69-26</a>
+            </div>
+          </div>
+          <div class="c-row">
+            <span data-i="mail"></span>
+            <div><b data-t="c_mail_l">Пошта</b><a href="mailto:topdent.vn@gmail.com">topdent.vn@gmail.com</a></div>
+          </div>
+        </div>
+
+        <div class="socials">
+          <a href="viber://chat?number=%2B380675670622">Viber</a>
+          <a href="https://t.me/" target="_blank" rel="noopener">Telegram</a>
+          <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://facebook.com/" target="_blank" rel="noopener">Facebook</a>
+        </div>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button type="button" class="btn btn-red" data-book data-t="book_online">Записатися онлайн</button>
+          <a class="btn btn-line" href="https://maps.google.com/?q=Вінниця, вул. С. Бандери, 9" target="_blank" rel="noopener" data-t="route_btn">Прокласти маршрут</a>
+        </div>
+      </div>
+
+      <div class="map">
+        <iframe title="TopDent на карті Вінниці" loading="lazy" src="https://maps.google.com/maps?q=%D0%92%D1%96%D0%BD%D0%BD%D0%B8%D1%86%D1%8F%2C%20%D0%B2%D1%83%D0%BB.%20%D0%A1.%20%D0%91%D0%B0%D0%BD%D0%B4%D0%B5%D1%80%D0%B8%2C%209&z=16&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap">
+      <a class="logo" href="#top" aria-label="TopDent">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#C81602"/>
+          <path d="M14 9.5c-3.4 0-5.5 2.6-5.5 6 0 4 2 6 2.7 9.4.7 4 1.3 6.6 3.4 6.6 2.1 0 2.2-5.3 5.4-5.3s3.3 5.3 5.4 5.3c2.1 0 2.7-2.6 3.4-6.6.7-3.4 2.7-5.4 2.7-9.4 0-3.4-2.1-6-5.5-6-2.2 0-3.6 1.2-6 1.2s-3.8-1.2-6-1.2z" fill="#fff"/>
+        </svg>
+        <div>
+          <div class="w"><span>Top</span>Dent</div>
+          <small data-t="logo_sub">стоматологічний центр</small>
+        </div>
+      </a>
+      <div class="f-links">
+        <span data-t="f_pay">Оплата: готівка · картка · розстрочка</span>
+        <a href="admin.html" style="border-bottom:1px solid rgba(250,249,247,0.28);padding-bottom:1px">Адмін-панель</a>
+        <span>© 2026 TopDent</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DISCREET FLOATING CLINIC ASSISTANT -->
+  <button type="button" class="fab" id="fab-chat" aria-label="Помічник клініки">
+    <span data-i="chat"></span>
+    <span class="fab-lbl" data-t="fab_lbl">Помічник клініки</span>
+  </button>
+
+  <section class="chat-drawer" id="chat-drawer" aria-label="Помічник TopDent">
+    <div class="chat-h">
+      <span class="chat-av" data-i="chat"></span>
+      <div>
+        <b data-t="ai_title">Помічник TopDent</b>
+        <span class="status" data-t="ai_status">Онлайн-консультант</span>
+      </div>
+      <button type="button" class="x" id="chat-close" aria-label="Закрити" data-i="x"></button>
+    </div>
+    <div class="chat-log" id="drawer-log" aria-live="polite"></div>
+    <div class="chat-q" id="drawer-chips"></div>
+    <form class="chat-form" id="drawer-form">
+      <input id="drawer-input" autocomplete="off" data-t-ph="ai_ph" placeholder="Запитати клініку">
+      <button type="submit" aria-label="Надіслати" data-i="send"></button>
+    </form>
+  </section>
+
+  <!-- DOCTOR BIO MODAL -->
+  <div class="modal" id="bio-modal" role="dialog" aria-modal="true" aria-labelledby="bio-name">
+    <div class="dialog">
+      <div class="dlg-h">
+        <span class="kicker" style="margin-bottom:0" data-t="bio_eyebrow">Профіль лікаря</span>
+        <button type="button" class="x" data-close-bio aria-label="Закрити" data-i="x"></button>
+      </div>
+      <div class="bio-grid" id="bio-content"></div>
+    </div>
+  </div>
+
+  <!-- GALLERY LIGHTBOX MODAL -->
+  <div class="modal" id="lb-modal" role="dialog" aria-modal="true" aria-label="Фото клініки">
+    <div class="lb-box">
+      <div class="lb-bar">
+        <span id="lb-caption"></span>
+        <div class="lb-nav">
+          <button type="button" id="lb-prev" aria-label="Попереднє" data-i="chevL"></button>
+          <button type="button" id="lb-next" aria-label="Наступне" data-i="chevR"></button>
+          <button type="button" class="lb-close" id="lb-close" aria-label="Закрити" data-i="x"></button>
+        </div>
+      </div>
+      <div class="lb-img-wrap">
+        <img id="lb-img" src="" alt="">
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO MODAL -->
+  <div class="modal" id="vid-modal" role="dialog" aria-modal="true" aria-label="Відео про клініку">
+    <div class="vid-box">
+      <div class="vid-head">
+        <span data-t="vid_title">Огляд клініки TopDent</span>
+        <button type="button" class="lb-close" id="vid-close" aria-label="Закрити" data-i="x"></button>
+      </div>
+      <div class="vid-frame" id="vid-frame"></div>
+    </div>
+  </div>
+
+  <!-- ONLINE BOOKING MODAL -->
+  <div class="modal" id="bk-modal" role="dialog" aria-modal="true" aria-labelledby="bk-title">
+    <div class="dialog">
+      <div class="dlg-h">
+        <div>
+          <h3 id="bk-title" data-t="bk_title">Онлайн-запис у TopDent</h3>
+          <p class="muted small" style="margin-top:4px" data-t="bk_sub">Оберіть послугу, лікаря та зручний час візиту</p>
+        </div>
+        <button type="button" class="x" data-close aria-label="Закрити" data-i="x"></button>
+      </div>
+      <div class="prog" id="bk-prog"><i></i><i></i><i></i><i></i></div>
+      <div class="prog-l" id="bk-progl"></div>
+      <div class="dlg-b" id="bk-body"></div>
+      <div class="dlg-f" id="bk-foot">
+        <div class="sum" id="bk-sum"></div>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn btn-line btn-sm" id="bk-back" data-t="bk_back">Назад</button>
+          <button type="button" class="btn btn-red btn-sm" id="bk-next" data-t="bk_next">Далі</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TopDent — Адмін-панель контенту (макет)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Mini CMS Visual Mockup Layout — inherits Unslop tokens from styles.css */
+    .cms-shell {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    /* Quiet Sidebar */
+    .cms-side {
+      background: var(--surface);
+      border-right: 1px solid var(--line);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .cms-brand {
+      padding: 4px 8px 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+
+    .cms-grp {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 8px 10px 4px;
+    }
+
+    .cms-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cms-tab {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: var(--r-ctl);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--ink-2);
+      text-align: left;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease);
+    }
+
+    .cms-tab:hover {
+      background: var(--raised);
+      color: var(--ink);
+    }
+
+    .cms-tab.on {
+      background: var(--raised);
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .cms-tab .cnt {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cms-side-foot {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Main Content Area */
+    .cms-main {
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .cms-top {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: 64px;
+      padding: 0 32px;
+      background: rgba(250, 249, 247, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .cms-top h1 {
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .cms-top-acts {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cms-body {
+      padding: 24px 32px 48px;
+      max-width: 1120px;
+      width: 100%;
+    }
+
+    .cms-view {
+      display: none;
+    }
+
+    .cms-view.on {
+      display: block;
+    }
+
+    /* Master-detail editor for Doctors & Services */
+    .split {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-card);
+      overflow: hidden;
+    }
+
+    .panel-h {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .panel-h h2 {
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .item-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .item-row {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      transition: background-color 140ms var(--ease);
+    }
+
+    .item-row:last-child {
+      border-bottom: 0;
+    }
+
+    .item-row:hover {
+      background: var(--bg);
+    }
+
+    .item-row.on {
+      background: var(--raised);
+    }
+
+    .thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--r-ctl);
+      object-fit: cover;
+      object-position: top;
+      background: var(--raised);
+      border: 1px solid var(--line);
+      flex: none;
+    }
+
+    .item-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .item-meta b {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .item-meta span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Form inside right editor panel */
+    .ed-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .photo-field {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-ctl);
+      background: var(--bg);
+    }
+
+    .photo-preview {
+      width: 72px;
+      height: 72px;
+      border-radius: var(--r-ctl);
+      object-fit: cover;
+      object-position: top;
+      border: 1px solid var(--line);
+      background: var(--raised);
+      flex: none;
+    }
+
+    .photo-preview.wide {
+      width: 112px;
+      height: 72px;
+      object-position: center;
+    }
+
+    .photo-acts {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ed-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .ed-grid .full {
+      grid-column: 1 / -1;
+    }
+
+    .ed-foot {
+      padding: 16px 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-danger-ghost {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--r-ctl);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: background-color 140ms var(--ease), color 140ms var(--ease);
+    }
+
+    .btn-danger-ghost:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Prices inline table */
+    .pr-bar {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pr-tbl {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .pr-tbl th {
+      text-align: left;
+      padding: 10px 16px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+    }
+
+    .pr-tbl td {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+
+    .pr-tbl tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .cell-inp {
+      width: 100%;
+      height: 36px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-xs);
+      background: var(--surface);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .cell-inp:focus {
+      border-color: var(--ink);
+    }
+
+    .cell-num {
+      width: 112px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--r-xs);
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      transition: background-color 140ms var(--ease), color 140ms var(--ease);
+    }
+
+    .icon-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .demo-tag {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: var(--r-xs);
+      background: var(--raised);
+      border: 1px solid var(--line);
+    }
+
+    .general-stack {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .cms-shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .cms-side {
+        position: static;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .cms-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .cms-side-foot {
+        display: none;
+      }
+      .split,
+      .general-stack {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .cms-top,
+      .cms-body {
+        padding-inline: 16px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .ed-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .photo-field {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cms-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="cms-side">
+      <div class="cms-brand">
+        <a class="logo" href="index.html" aria-label="TopDent">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="10" fill="#C81602"/>
+            <path d="M14 9.5c-3.4 0-5.5 2.6-5.5 6 0 4 2 6 2.7 9.4.7 4 1.3 6.6 3.4 6.6 2.1 0 2.2-5.3 5.4-5.3s3.3 5.3 5.4 5.3c2.1 0 2.7-2.6 3.4-6.6.7-3.4 2.7-5.4 2.7-9.4 0-3.4-2.1-6-5.5-6-2.2 0-3.6 1.2-6 1.2s-3.8-1.2-6-1.2z" fill="#fff"/>
+          </svg>
+          <div>
+            <div class="w"><span>Top</span>Dent</div>
+            <small>контент сайту</small>
+          </div>
+        </a>
+      </div>
+
+      <div class="cms-grp">Редагування сайту</div>
+      <nav class="cms-nav" aria-label="Розділи">
+        <button type="button" class="cms-tab on" data-tab="doctors">
+          <span data-i="users"></span><span>Лікарі</span><span class="cnt">9</span>
+        </button>
+        <button type="button" class="cms-tab" data-tab="services">
+          <span data-i="grid"></span><span>Послуги</span><span class="cnt">9</span>
+        </button>
+        <button type="button" class="cms-tab" data-tab="prices">
+          <span data-i="list"></span><span>Прайс-лист</span><span class="cnt">20</span>
+        </button>
+        <button type="button" class="cms-tab" data-tab="general">
+          <span data-i="home"></span><span>Головна і контакти</span>
+        </button>
+      </nav>
+
+      <div class="cms-side-foot">
+        <a class="cms-tab" href="index.html">
+          <span data-i="external"></span><span>Повернутися на сайт</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="cms-main">
+      <header class="cms-top">
+        <div style="display:flex;align-items:center;gap:12px">
+          <h1 id="page-title">Лікарі</h1>
+          <span class="demo-tag">Макет панелі</span>
+        </div>
+        <div class="cms-top-acts">
+          <a class="btn btn-line btn-sm" href="index.html">
+            <span>Відкрити сайт</span>
+            <span data-i="external"></span>
+          </a>
+          <button type="button" class="btn btn-red btn-sm" id="save-all">Зберегти зміни</button>
+        </div>
+      </header>
+
+      <div class="cms-body">
+
+        <!-- VIEW 1: DOCTORS -->
+        <section class="cms-view on" id="v-doctors">
+          <div class="split">
+            <div class="panel">
+              <div class="panel-h">
+                <h2>Команда клініки</h2>
+                <button type="button" class="btn btn-line btn-sm" id="add-doc">+ Додати</button>
+              </div>
+              <div class="item-list" id="doc-list"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-h">
+                <h2>Картка лікаря</h2>
+                <span class="small muted">Оберіть лікаря зліва</span>
+              </div>
+              <div class="ed-body" id="doc-editor"></div>
+              <div class="ed-foot">
+                <button type="button" class="btn-danger-ghost" data-demo="Видалити лікаря (демо-макет)">Видалити картку</button>
+                <button type="button" class="btn btn-dark btn-sm" data-demo="Картку лікаря оновлено">Оновити картку</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: SERVICES -->
+        <section class="cms-view" id="v-services">
+          <div class="split">
+            <div class="panel">
+              <div class="panel-h">
+                <h2>Напрями лікування</h2>
+                <button type="button" class="btn btn-line btn-sm" data-demo="Додавання нової послуги (демо-макет)">+ Додати</button>
+              </div>
+              <div class="item-list" id="svc-list"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-h">
+                <h2>Редагування послуги</h2>
+                <span class="small muted">Фото, опис і стартова ціна</span>
+              </div>
+              <div class="ed-body" id="svc-editor"></div>
+              <div class="ed-foot">
+                <button type="button" class="btn-danger-ghost" data-demo="Приховати послугу на сайті (демо-макет)">Приховати на сайті</button>
+                <button type="button" class="btn btn-dark btn-sm" data-demo="Послугу оновлено">Оновити послугу</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: PRICES -->
+        <section class="cms-view" id="v-prices">
+          <div class="panel">
+            <div class="pr-bar">
+              <div class="seg" id="pr-tabs"></div>
+              <button type="button" class="btn btn-line btn-sm" id="add-price-row">+ Додати позицію</button>
+            </div>
+            <div style="overflow-x:auto">
+              <table class="pr-tbl">
+                <thead>
+                  <tr>
+                    <th>Назва послуги</th>
+                    <th style="width:90px">Від</th>
+                    <th style="width:140px;text-align:right">Ціна, грн</th>
+                    <th style="width:52px"></th>
+                  </tr>
+                </thead>
+                <tbody id="pr-tbody"></tbody>
+              </table>
+            </div>
+            <div class="ed-foot">
+              <span class="small muted">Зміни в таблиці відобразяться у розділі «Вартість основних послуг»</span>
+              <button type="button" class="btn btn-dark btn-sm" data-demo="Прайс-лист оновлено">Зберегти прайс</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: GENERAL & CONTACTS -->
+        <section class="cms-view" id="v-general">
+          <div class="general-stack">
+            <div class="panel">
+              <div class="panel-h">
+                <h2>Перший екран і «Про клініку»</h2>
+              </div>
+              <div class="ed-body">
+                <div class="photo-field">
+                  <img class="photo-preview wide" src="https://topdent.ua/wp-content/uploads/sites/69/home2.webp" alt="Головне фото клініки">
+                  <div class="photo-acts">
+                    <span class="small" style="font-weight:500">Головне фото (Hero)</span>
+                    <span class="small muted">JPG або WebP, рекомендовано 1600×900</span>
+                    <div><button type="button" class="btn btn-line btn-sm" data-demo="Вибір нового фото з компʼютера">Замінити фото</button></div>
+                  </div>
+                </div>
+                <label class="inp">Заголовок сторінки
+                  <input value="Стоматологія TopDent у Вінниці">
+                </label>
+                <label class="inp">Підзаголовок
+                  <textarea rows="3">Імплантація MIS і Straumann, лікування під мікроскопом, ортодонтія, дитяча стоматологія та лікування уві сні на вул. С. Бандери, 9</textarea>
+                </label>
+                <label class="inp">Опис у блоці «Про клініку»
+                  <textarea rows="3">«TopDent» створений для пацієнтів, які цінують точну клінічну роботу, повагу до часу та прозорі рішення на кожному етапі лікування.</textarea>
+                </label>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-h">
+                <h2>Контакти та графік</h2>
+              </div>
+              <div class="ed-body">
+                <label class="inp">Адреса клініки
+                  <input value="м. Вінниця, вул. С. Бандери, 9">
+                </label>
+                <label class="inp">Графік роботи
+                  <input value="Пн–Пт 09:00–20:30, Сб 09:00–18:00, Нд — вих.">
+                </label>
+                <div class="ed-grid">
+                  <label class="inp">Основний телефон
+                    <input value="(067) 567-06-22">
+                  </label>
+                  <label class="inp">Додатковий телефон
+                    <input value="(063) 301-69-26">
+                  </label>
+                </div>
+                <label class="inp">Електронна пошта
+                  <input value="topdent.vn@gmail.com">
+                </label>
+                <div class="photo-field">
+                  <img class="photo-preview wide" src="https://topdent.ua/wp-content/uploads/sites/69/about2.jpg" alt="Обкладинка відео">
+                  <div class="photo-acts">
+                    <span class="small" style="font-weight:500">Фото блоку «Про клініку»</span>
+                    <span class="small muted">Посилання на YouTube-огляд клініки</span>
+                    <div><button type="button" class="btn btn-line btn-sm" data-demo="Вибір фото для блоку «Про клініку»">Замінити фото</button></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      const BASE = 'https://topdent.ua/wp-content/uploads/sites/69/';
+      const ICONS = {
+        users: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7M18 14a6 6 0 0 1 4 7',
+        grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+        list: 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',
+        home: 'M4 11l8-7 8 7v9H4zM10 20v-6h4v6',
+        external: 'M14 4h6v6M10 14L20 4M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5',
+        trash: 'M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3',
+        check: 'M5 12l5 5L20 7',
+        upload: 'M12 16V4M7 9l5-5 5 5M4 20h16'
+      };
+      const I = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n] || ''}"/></svg>`;
+      document.querySelectorAll('[data-i]').forEach(el => {
+        el.insertAdjacentHTML('afterbegin', I(el.dataset.i));
+        el.removeAttribute('data-i');
+      });
+
+      const DOCTORS = [
+        { id: 'chernysh', img: 'doc__img-1-1.webp', name: 'Черниш Андрій Володимирович', role: 'К.м.н., хірург-імплантолог', exp: 15, bio: 'Кандидат медичних наук, провідний спеціаліст клініки з дентальної імплантації, кісткової аугментації та складної хірургії.' },
+        { id: 'holub', img: 'doc__img-6.webp', name: 'Голуб Ліана Валеріївна', role: 'Лікар-ортопед, ортодонт', exp: 10, bio: 'Спеціалізується на естетичній ортопедії, керамічних вінірах та вирівнюванні прикусу брекетами й елайнерами.' },
+        { id: 'plaksienko', img: 'doc__img-2-1.webp', name: 'Плаксієнко Марина Георгіївна', role: 'Дитячий лікар-стоматолог', exp: 13, bio: 'Створює теплу атмосферу для дітей, проводить мʼяку адаптацію та лікування без сліз.' },
+        { id: 'skvortsova', img: 'doc__img-8.webp', name: 'Скворцова Ганна Сергіївна', role: 'Терапевт, ендодонтія під мікроскопом', exp: 5, bio: 'Проводить високоточне лікування кореневих каналів під стоматологічним мікроскопом та естетичні реставрації.' },
+        { id: 'hnatovskyi', img: 'doc__img-7.webp', name: 'Гнатовський Тарас Анатолійович', role: 'Лікар-стоматолог, терапевт', exp: 7, bio: 'Спеціаліст із терапевтичної стоматології та художньої реставрації зубів.' },
+        { id: 'datsenko', img: 'doc__img-4-1.webp', name: 'Даценко Ольга Олегівна', role: 'Лікар-гігієніст, протокол GBT', exp: 6, bio: 'Професійна гігієна за швейцарським протоколом GBT (EMS AirFlow) та офісне відбілювання Beyond.' },
+        { id: 'danylenko', img: 'doc__img-5-1.webp', name: 'Даниленко Вадим Вікторович', role: 'Лікар-стоматолог, ортопед', exp: 8, bio: 'Відновлення зубів коронками з діоксиду цирконію та суцільної кераміки.' },
+        { id: 'krasokha', img: 'doc__img-9.webp', name: 'Красьоха Назарій Вікторович', role: 'Лікар-стоматолог, пародонтолог', exp: 6, bio: 'Лікування захворювань ясен, усунення кровоточивості та системна профілактика.' },
+        { id: 'bertsun', img: 'doc__img-10.webp', name: 'Берцун Костянтин Тихонович', role: 'К.м.н., лікар-анестезіолог', exp: 30, bio: 'Забезпечує безпечний медикаментозний сон для дорослих і дітей.' }
+      ];
+
+      const SERVICES = [
+        { id: 'implant', img: 'implant.jpg', title: 'Імплантація', desc: 'Системи MIS та Straumann, кісткова пластика', from: 16900 },
+        { id: 'prosth', img: 'protezirovanie.jpg', title: 'Протезування', desc: 'Коронки з цирконію, суцільна кераміка, протези', from: 4600 },
+        { id: 'veneers', img: 'vinir.jpg', title: 'Вініри та відбілювання', desc: 'Керамічні вініри, no-prep, система Beyond', from: 3600 },
+        { id: 'endo', img: 'endo.jpg', title: 'Ендодонтія під мікроскопом', desc: 'Точне лікування та переліковування кореневих каналів', from: 2300 },
+        { id: 'ortho', img: 'dsc01464-kopiya.jpg', title: 'Ортодонтія', desc: 'Металеві, керамічні, сапфірові брекети та елайнери', from: 14000 },
+        { id: 'kids', img: 'dsc08576.jpg', title: 'Дитяча стоматологія', desc: 'Дбайлива адаптація, ігрова зона та закис азоту', from: 700 },
+        { id: 'surgery', img: 'ambulator2.jpg', title: 'Амбулаторна хірургія', desc: 'Атравматичне видалення, зокрема зубів мудрості', from: 1400 },
+        { id: 'perio', img: 'dsc03888-kopiya-2.jpg', title: 'Пародонтологія та гігієна', desc: 'Лікування ясен, професійна гігієна GBT та AirFlow', from: 700 },
+        { id: 'sleep', img: 'dsc01471-kopiya-2.jpg', title: 'Лікування уві сні', desc: 'Безпечна седація під наглядом анестезіолога', from: 7000 }
+      ];
+
+      const PRICES = {
+        'Діагностика і терапія': [
+          ['Консультація спеціаліста', false, 700],
+          ['Розширена консультація з планом лікування', false, 1500],
+          ['Лікування карієсу та реставрація', true, 1500],
+          ['Лікування пульпіту, періодонтиту (ендодонтія)', true, 2300],
+          ['Лікування уві сні (седація, за 2 години)', true, 7000]
+        ],
+        'Ортопедія та естетика': [
+          ['Коронка металокерамічна', true, 4600],
+          ['Коронка з діоксиду цирконію', false, 8400],
+          ['Коронка суцільнокерамічна', false, 10500],
+          ['Керамічний вінір', false, 10500],
+          ['Відбілювання системою Beyond', false, 4600]
+        ],
+        'Хірургія та імплантація': [
+          ['Атравматичне видалення зуба', true, 1400],
+          ['Видалення ретинованого зуба мудрості', false, 5600],
+          ['Імплантація (MIS, Ізраїль)', true, 16900],
+          ['Синус-ліфтинг', true, 19000],
+          ['Кісткова аугментація', true, 31000]
+        ],
+        'Ортодонтія та гігієна': [
+          ['Комплексна професійна гігієна GBT', false, 2500],
+          ['AirFlow (EMS, Швейцарія)', false, 2000],
+          ['Металева брекет-система (1 щелепа)', false, 14500],
+          ['Керамічна брекет-система (1 щелепа)', false, 18000],
+          ['Прозорі елайнери', true, 30000]
+        ]
+      };
+
+      let selDoc = DOCTORS[0].id;
+      let selSvc = SERVICES[0].id;
+      let selCat = Object.keys(PRICES)[0];
+
+      const TITLES = { doctors: 'Лікарі', services: 'Послуги', prices: 'Прайс-лист', general: 'Головна і контакти' };
+
+      function toast(msg) {
+        let t = document.querySelector('.toast');
+        if (!t) {
+          t = document.createElement('div');
+          t.className = 'toast';
+          document.body.appendChild(t);
+        }
+        t.innerHTML = I('check') + '<span></span>';
+        t.querySelector('span').textContent = msg;
+        t.classList.add('show');
+        clearTimeout(t._h);
+        t._h = setTimeout(() => t.classList.remove('show'), 2400);
+      }
+
+      function drawDoctors() {
+        document.getElementById('doc-list').innerHTML = DOCTORS.map(d => `
+          <button type="button" class="item-row ${d.id === selDoc ? 'on' : ''}" data-doc="${d.id}">
+            <img class="thumb" src="${BASE}${d.img}" alt="">
+            <div class="item-meta">
+              <b>${d.name}</b>
+              <span>${d.role} · ${d.exp} років</span>
+            </div>
+          </button>`).join('');
+
+        const d = DOCTORS.find(x => x.id === selDoc) || DOCTORS[0];
+        document.getElementById('doc-editor').innerHTML = `
+          <div class="photo-field">
+            <img class="photo-preview" src="${BASE}${d.img}" alt="${d.name}">
+            <div class="photo-acts">
+              <span class="small" style="font-weight:500">Фото лікаря</span>
+              <span class="small muted">Портрет у форматі 4:4.3 (JPG, PNG або WebP)</span>
+              <div><button type="button" class="btn btn-line btn-sm" data-demo="Вибір фото для ${d.name}">${I('upload')}<span>Замінити фото</span></button></div>
+            </div>
+          </div>
+          <div class="ed-grid">
+            <label class="inp full">ПІБ лікаря<input value="${d.name}"></label>
+            <label class="inp">Спеціалізація<input value="${d.role}"></label>
+            <label class="inp">Досвід (років)<input type="number" value="${d.exp}" min="1" max="60"></label>
+            <label class="inp full">Опис профілю<textarea rows="3">${d.bio}</textarea></label>
+          </div>`;
+      }
+
+      function drawServices() {
+        document.getElementById('svc-list').innerHTML = SERVICES.map(s => `
+          <button type="button" class="item-row ${s.id === selSvc ? 'on' : ''}" data-svc="${s.id}">
+            <img class="thumb" src="${BASE}${s.img}" alt="" style="object-position:center">
+            <div class="item-meta">
+              <b>${s.title}</b>
+              <span class="num">від ${s.from.toLocaleString('uk-UA')} грн</span>
+            </div>
+          </button>`).join('');
+
+        const s = SERVICES.find(x => x.id === selSvc) || SERVICES[0];
+        document.getElementById('svc-editor').innerHTML = `
+          <div class="photo-field">
+            <img class="photo-preview wide" src="${BASE}${s.img}" alt="${s.title}">
+            <div class="photo-acts">
+              <span class="small" style="font-weight:500">Зображення послуги</span>
+              <span class="small muted">Горизонтальне фото для картки на сайті</span>
+              <div><button type="button" class="btn btn-line btn-sm" data-demo="Вибір фото для «${s.title}»">${I('upload')}<span>Замінити фото</span></button></div>
+            </div>
+          </div>
+          <div class="ed-grid">
+            <label class="inp">Назва послуги<input value="${s.title}"></label>
+            <label class="inp">Базова ціна (від, грн)<input type="number" value="${s.from}" step="100"></label>
+            <label class="inp full">Короткий опис на картці<textarea rows="2">${s.desc}</textarea></label>
+          </div>`;
+      }
+
+      function drawPrices() {
+        document.getElementById('pr-tabs').innerHTML = Object.keys(PRICES).map(k => `
+          <button type="button" class="chip ${k === selCat ? 'on' : ''}" data-cat="${k}">${k}</button>
+        `).join('');
+
+        document.getElementById('pr-tbody').innerHTML = PRICES[selCat].map((row, idx) => `
+          <tr>
+            <td><input class="cell-inp" value="${row[0]}"></td>
+            <td><label class="ck"><input type="checkbox" ${row[1] ? 'checked' : ''}><span>від</span></label></td>
+            <td style="text-align:right"><input class="cell-inp cell-num" type="number" value="${row[2]}" step="100"></td>
+            <td><button type="button" class="icon-btn" data-del-row="${idx}" aria-label="Видалити">${I('trash')}</button></td>
+          </tr>`).join('');
+      }
+
+      /* Navigation & Demo Interactions */
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.dataset.tab;
+          document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('on', b === btn));
+          document.querySelectorAll('.cms-view').forEach(v => v.classList.toggle('on', v.id === 'v-' + tab));
+          document.getElementById('page-title').textContent = TITLES[tab];
+        });
+      });
+
+      document.getElementById('doc-list').addEventListener('click', e => {
+        const b = e.target.closest('[data-doc]');
+        if (b) { selDoc = b.dataset.doc; drawDoctors(); }
+      });
+
+      document.getElementById('svc-list').addEventListener('click', e => {
+        const b = e.target.closest('[data-svc]');
+        if (b) { selSvc = b.dataset.svc; drawServices(); }
+      });
+
+      document.getElementById('pr-tabs').addEventListener('click', e => {
+        const b = e.target.closest('[data-cat]');
+        if (b) { selCat = b.dataset.cat; drawPrices(); }
+      });
+
+      document.getElementById('add-price-row').addEventListener('click', () => {
+        PRICES[selCat].push(['Нова послуга', false, 1000]);
+        drawPrices();
+        toast('Додано рядок у прайс (макет)');
+      });
+
+      document.getElementById('pr-tbody').addEventListener('click', e => {
+        const d = e.target.closest('[data-del-row]');
+        if (d) {
+          PRICES[selCat].splice(+d.dataset.delRow, 1);
+          drawPrices();
+          toast('Позицію видалено (макет)');
+        }
+      });
+
+      document.getElementById('add-doc').addEventListener('click', () => toast('Відкриється форма нового лікаря (макет)'));
+      document.getElementById('save-all').addEventListener('click', () => toast('Зміни збережено (візуальний макет)'));
+
+      document.addEventListener('click', e => {
+        const demo = e.target.closest('[data-demo]');
+        if (demo) toast(demo.dataset.demo);
+      });
+
+      drawDoctors();
+      drawServices();
+      drawPrices();
+    })();
+  </script>
+</body>
+</html>
